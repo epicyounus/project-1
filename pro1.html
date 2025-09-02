@@ -1,0 +1,161 @@
+<!--
+Simple Personal Website - Single File
+Save this as `index.html` and open in your browser.
+Customize text, links, colors and images as needed.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jane Doe — Portfolio</title>
+  <meta name="description" content="Personal website / portfolio of Jane Doe — AIML student.">
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --accent:#4fd1c5; /* teal */
+      --muted:#93a0b2;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      --maxw:900px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg), #071024 120%);
+      color:#e6eef6; -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale; line-height:1.5;
+      padding:40px 20px;
+      display:flex; justify-content:center;
+    }
+    .container{width:100%; max-width:var(--maxw)}
+    header{display:flex; gap:20px; align-items:center; margin-bottom:28px}
+    .avatar{width:96px; height:96px; border-radius:16px; background:linear-gradient(135deg,var(--accent), #7dd3fc); display:flex; align-items:center; justify-content:center; font-weight:700; color:#042027; font-size:28px}
+    .title h1{margin:0; font-size:22px}
+    .title p{margin:4px 0 0; color:var(--muted); font-size:14px}
+
+    .card{background:var(--card); border-radius:var(--radius); padding:18px; box-shadow:0 6px 20px rgba(5,8,15,0.6);}
+    .grid{display:grid; grid-template-columns:1fr 320px; gap:18px}
+
+    /* About */
+    .about h2{margin-top:0}
+    .skills{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+    .pill{background:var(--glass); padding:6px 10px; border-radius:999px; color:var(--muted); font-size:13px}
+
+    /* Projects */
+    .projects{display:flex; flex-direction:column; gap:12px}
+    .project{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:12px; border-radius:10px}
+    .project h3{margin:0 0 6px}
+    .project p{margin:0; color:var(--muted); font-size:14px}
+
+    /* Sidebar */
+    .side .contact{display:flex; flex-direction:column; gap:8px}
+    .btn{display:inline-block; padding:10px 12px; border-radius:8px; background:var(--accent); color:#042027; font-weight:600; text-decoration:none}
+    .links{display:flex; gap:10px; margin-top:8px}
+    a.icon{background:var(--glass); padding:8px; border-radius:8px; color:var(--muted); text-decoration:none}
+
+    footer{margin-top:18px; color:var(--muted); text-align:center; font-size:13px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr}
+      .side{order:2}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div class="avatar">JD</div>
+        <div class="title">
+          <h1>Jane Doe — AIML Student</h1>
+          <p>2nd-year B.Tech AIML • Building practical AI projects • Open to collabs</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid" style="margin-top:16px;">
+      <section class="card about">
+        <h2>About</h2>
+        <p>Hi — I’m Jane, an AIML student who loves computer vision, NLP and building projects that solve real problems. Currently learning deep learning, model deployment and full-stack demos.</p>
+
+        <div style="margin-top:12px">
+          <strong>Skills</strong>
+          <div class="skills">
+            <span class="pill">Python</span>
+            <span class="pill">TensorFlow</span>
+            <span class="pill">PyTorch</span>
+            <span class="pill">scikit-learn</span>
+            <span class="pill">Streamlit</span>
+            <span class="pill">SQL</span>
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <h2>Projects</h2>
+          <div class="projects">
+            <div class="project">
+              <h3>AI Farming Assistant</h3>
+              <p>Image-based crop disease detector + fertilizer recommender. Built with TensorFlow and Streamlit.</p>
+            </div>
+            <div class="project">
+              <h3>Chatbot FAQ System</h3>
+              <p>Rule-based + Transformer-based chatbot for quick domain Q&amp;A and support.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <h2>Contact</h2>
+          <p>If you want to collaborate or see my code, email me or check my GitHub.</p>
+          <div style="display:flex; gap:10px; align-items:center; margin-top:8px">
+            <a class="btn" href="mailto:jane.doe@example.com">Email</a>
+            <a class="btn" href="#" style="background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--muted)">Download CV</a>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card side" style="padding:18px;">
+        <div class="contact">
+          <div>
+            <strong>Quick Links</strong>
+            <div class="links">
+              <a class="icon" href="#">GitHub</a>
+              <a class="icon" href="#">LinkedIn</a>
+              <a class="icon" href="#">Twitter</a>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong>Availability</strong>
+            <p style="margin:6px 0 0; color:var(--muted)">Open for hackathons, internships & collaborations.</p>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong>Education</strong>
+            <p style="margin:6px 0 0; color:var(--muted)">B.Tech — AIML, 2nd year</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      Made with ♥ — Customize this template for your portfolio
+    </footer>
+  </div>
+
+  <script>
+    // Small enhancement: set avatar initials from name (if you change the name in the header)
+    (function(){
+      try{
+        const name = document.querySelector('.title h1').textContent || '';
+        const initials = name.split(' ').slice(0,2).map(n=>n[0]).join('').toUpperCase();
+        document.querySelector('.avatar').textContent = initials || 'JD';
+      }catch(e){/* ignore */}
+    })();
+  </script>
+</body>
+</html>
